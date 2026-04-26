@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direito de Empresa — Prazos, Quóruns e Números</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* TEMA CLARO (Bege/Branco) */
+  :root {
+    --bg: #F7F5F0;           /* Bege bem suave para o fundo */
+    --surface: #FFFFFF;      /* Branco puro para os cartões */
+    --surface2: #F0EDE4;     /* Bege um pouco mais escuro para hover */
+    --border: #E5E2D9;
+    --border2: #D1CDBF;
+    --text: #2C2A26;         /* Cinza muito escuro, mais suave que preto */
+    --muted: #6B685E;
+    --faint: #9E9A8E;
+    
+    /* Cores de Destaque no Modo Claro */
+    --accent: #059669;       /* Verde Esmeralda */
+    --accent2: #0284C7;      /* Azul */
+    --accent3: #D97706;      /* Laranja/Âmbar */
+    --accent4: #DC2626;      /* Vermelho */
+    
+    /* Fundos de Destaque Translúcidos (Claro) */
+    --accent-dim: #ECFDF5;
+    --accent-dim-strong: #A7F3D0;
+    --accent2-dim: #F0F9FF;
+    --accent2-dim-strong: #BAE6FD;
+    --accent3-dim: #FFFBEB;
+    --accent3-dim-strong: #FDE68A;
+    --accent4-dim: #FEF2F2;
+    --accent4-dim-strong: #FECACA;
+
+    --font: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  }
+
+  /* TEMA ESCURO (Chumbo/Ardósia, não preto) */
+  [data-theme="dark"] {
+    --bg: #1A1C23;           /* Chumbo escuro elegante */
+    --surface: #242731;      /* Ardósia um tom acima */
+    --surface2: #2F3340;     /* Hover */
+    --border: #3A3F4E;
+    --border2: #4A5163;
+    --text: #F3F4F6;         /* Cinza quase branco */
+    --muted: #9CA3AF;
+    --faint: #6B7280;
+    
+    /* Cores de Destaque no Modo Escuro */
+    --accent: #34D399;       /* Verde Claro */
+    --accent2: #38BDF8;      /* Azul Claro */
+    --accent3: #FBBF24;      /* Âmbar Claro */
+    --accent4: #F87171;      /* Vermelho Claro */
+    
+    /* Fundos de Destaque Translúcidos (Escuro) */
+    --accent-dim: rgba(52, 211, 153, 0.1);
+    --accent-dim-strong: rgba(52, 211, 153, 0.3);
+    --accent2-dim: rgba(56, 189, 248, 0.1);
+    --accent2-dim-strong: rgba(56, 189, 248, 0.3);
+    --accent3-dim: rgba(251, 191, 36, 0.1);
+    --accent3-dim-strong: rgba(251, 191, 36, 0.3);
+    --accent4-dim: rgba(248, 113, 113, 0.1);
+    --accent4-dim-strong: rgba(248, 113, 113, 0.3);
+
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    font-size: 18px; /* Aumentado a fonte base */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Header */
+  header {
+    padding: 3rem 2rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .8rem;
+  }
+
+  .header-tag {
+    font-family: var(--mono);
+    font-size: 0.85rem; /* Maior */
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  
+  #theme-toggle {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+  }
+  
+  #theme-toggle:hover {
+    background: var(--surface2);
+    border-color: var(--border2);
+  }
+
+  #theme-toggle svg { width: 22px; height: 22px; }
+  [data-theme="dark"] .icon-moon { display: none; }
+  [data-theme="light"] .icon-sun { display: none; }
+
+  header h1 {
+    font-size: clamp(2.2rem, 6vw, 3.5rem); /* Títulos muito mais visíveis */
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    color: var(--text);
+  }
+  header h1 span { color: var(--accent); }
+  header p {
+    margin-top: 1rem;
+    font-size: 1.15rem; /* Parágrafo maior */
+    color: var(--muted);
+    max-width: 600px;
+  }
+
+  /* Search */
+  .search-wrap {
+    max-width: 900px;
+    margin: 2rem auto 0;
+    padding: 0 2rem;
+  }
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+  }
+  .search-box svg {
+    position: absolute;
+    left: 18px;
+    color: var(--muted);
+    pointer-events: none;
+    width: 22px;
+    height: 22px;
+  }
+  #search {
+    width: 100%;
+    padding: 16px 18px 16px 52px; /* Maior área de clique */
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1.15rem; /* Fonte da busca maior */
+    outline: none;
+    transition: border-color .2s;
+  }
+  #search::placeholder { color: var(--muted); }
+  #search:focus { border-color: var(--accent); }
+  .search-count {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: .75rem;
+    height: 20px;
+  }
+
+  /* Tabs */
+  .tabs-wrap {
+    max-width: 900px;
+    margin: 1.5rem auto 0;
+    padding: 0 2rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 12px 22px; /* Botões maiores */
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 1.05rem; /* Letra da aba maior */
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+    box-shadow: var(--shadow);
+  }
+  .tab:hover { border-color: var(--border2); color: var(--text); background: var(--surface2); }
+  .tab.active { 
+    background: var(--text); 
+    color: var(--surface); 
+    border-color: var(--text); 
+  }
+
+  /* Main */
+  main {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    padding: 0 2rem 5rem;
+  }
+
+  /* Section */
+  .section { display: none; animation: fadeIn 0.3s ease-in-out; }
+  .section.active { display: block; }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Group label */
+  .group-label {
+    font-family: var(--mono);
+    font-size: 0.9rem; /* Maior */
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 3rem 0 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem; /* Mais respiro */
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    transition: all .2s ease;
+    box-shadow: var(--shadow);
+  }
+  .card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .card.highlight { border-color: var(--accent-dim-strong); background: var(--accent-dim); }
+
+  .card-body { flex: 1; min-width: 0; }
+  .card-art {
+    font-family: var(--mono);
+    font-size: 0.9rem; /* Maior */
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: .05em;
+    margin-bottom: 8px;
+  }
+  .card-rule {
+    font-size: 1.25rem; /* MUITO maior e legível */
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .card-tip {
+    font-size: 1.05rem; /* Maior */
+    color: var(--text);
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--accent-dim);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px 8px 8px 4px;
+    line-height: 1.5;
+  }
+
+  .card-num {
+    font-family: var(--mono);
+    font-size: 1.4rem; /* Maior destaque numérico */
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    text-align: right;
+    min-width: 110px;
+    padding-top: 4px;
+  }
+  .card-num.blue { color: var(--accent2); }
+  .card-num.orange { color: var(--accent3); }
+  .card-num.red { color: var(--accent4); }
+  .card-num.small { font-size: 1.15rem; }
+
+  /* Compare grid */
+  .compare-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .compare-title {
+    font-family: var(--mono);
+    font-size: 0.95rem; /* Maior */
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+  .compare-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .compare-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .compare-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .compare-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+  .compare-item.accent { border-color: var(--accent-dim-strong); background: var(--accent-dim); }
+  .compare-item.blue { border-color: var(--accent2-dim-strong); background: var(--accent2-dim); }
+  .compare-item.orange { border-color: var(--accent3-dim-strong); background: var(--accent3-dim); }
+  .compare-item.red { border-color: var(--accent4-dim-strong); background: var(--accent4-dim); }
+  .ci-num {
+    font-family: var(--mono);
+    font-size: 1.5rem; /* Maior */
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .ci-num.g { color: var(--accent); }
+  .ci-num.b { color: var(--accent2); }
+  .ci-num.o { color: var(--accent3); }
+  .ci-num.r { color: var(--accent4); }
+  .ci-text { font-size: 1.05rem; color: var(--text); line-height: 1.5; font-weight: 500;}
+  .compare-note {
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-top: 1.25rem;
+    padding: 12px 16px;
+    background: var(--accent-dim);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px 8px 8px 4px;
+    line-height: 1.5;
+  }
+
+  /* Search results */
+  #search-results { margin-top: .5rem; }
+  .no-results {
+    text-align: center;
+    padding: 4rem;
+    color: var(--muted);
+    font-size: 1.15rem;
+  }
+
+  /* Highlight match */
+  mark {
+    background: var(--accent-dim-strong);
+    color: var(--text);
+    border-radius: 4px;
+    padding: 2px 4px;
+    font-weight: bold;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+
+  @media (max-width: 768px) {
+    header, .search-wrap, .tabs-wrap, main { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .compare-grid.cols-3 { grid-template-columns: 1fr; }
+    .compare-grid.cols-2 { grid-template-columns: 1fr; }
+    .card { flex-direction: column; gap: 0.5rem; }
+    .card-num { text-align: left; padding-top: 0; font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-tag">Código Civil — Livro II</div>
+    <button id="theme-toggle" aria-label="Alternar modo de cor">
+      <svg class="icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+      </svg>
+      <svg class="icon-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+      </svg>
+    </button>
+  </div>
+  <h1>Direito de <span>Empresa</span></h1>
+  <p>Prazos, quóruns e números para concurso — arts. 966 a 1.195 do CC/2002</p>
+</header>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/>
+    </svg>
+    <input id="search" type="search" placeholder="Buscar por número, artigo ou palavra-chave..." oninput="buscar(this.value)">
+  </div>
+  <div class="search-count" id="search-count"></div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('prazos', this)">⏱ Prazos</button>
+    <button class="tab" onclick="showTab('quoruns', this)">🗳 Quóruns</button>
+    <button class="tab" onclick="showTab('numeros', this)">🔢 Quantidades</button>
+    <button class="tab" onclick="showTab('comparar', this)">⚖️ Comparar</button>
+    <button class="tab" onclick="showTab('busca', this)">🔍 Busca</button>
+  </div>
+</div>
+
+<main>
+
+<div id="tab-prazos" class="section active">
+
+  <div class="group-label">Prazos curtos — dias</div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 998 • Art. 969 • Art. 967</div>
+      <div class="card-rule">Sociedade deve requerer inscrição do contrato social após sua constituição</div>
+      <div class="card-tip">⚠️ Vale para Soc. Simples (Reg. Civil) e Soc. Empresária (Junta Comercial). Passado o prazo, o registro só produz efeitos a partir da data de concessão.</div>
+    </div>
+    <div class="card-num">30 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.004 — Sócio Remisso</div>
+      <div class="card-rule">Prazo após notificação para o sócio remisso integralizar sua quota</div>
+      <div class="card-tip">Se não pagar → maioria pode excluí-lo ou reduzir sua quota ao montante já realizado.</div>
+    </div>
+    <div class="card-num">30 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.029 § único</div>
+      <div class="card-rule">Prazo para demais sócios optarem pela dissolução após notificação de retirada de sócio</div>
+    </div>
+    <div class="card-num">30 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.077</div>
+      <div class="card-rule">Prazo para sócio dissidente se retirar após modificação do contrato, fusão ou incorporação</div>
+    </div>
+    <div class="card-num">30 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.081 § 1º</div>
+      <div class="card-rule">Prazo de preferência dos sócios para participar do aumento de capital (após deliberação)</div>
+    </div>
+    <div class="card-num">30 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.109 § único</div>
+      <div class="card-rule">Prazo para dissidente propor ação após publicação da ata de encerramento da liquidação</div>
+    </div>
+    <div class="card-num">30 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.131 (Soc. Nacional autorizada)</div>
+      <div class="card-rule">Prazo para publicar atos constitutivos no órgão oficial após expedição do decreto de autorização</div>
+    </div>
+    <div class="card-num">30 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.151 § 1º</div>
+      <div class="card-rule">Prazo para apresentar documentos ao registro após lavratura dos atos</div>
+    </div>
+    <div class="card-num">30 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.062 § 1º</div>
+      <div class="card-rule">Prazo para o administrador designado em ato separado assinar o termo de posse</div>
+      <div class="card-tip">Se não assinar em 30 dias → designação torna-se sem efeito.</div>
+    </div>
+    <div class="card-num">30 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.067 § único (Conselho Fiscal)</div>
+      <div class="card-rule">Prazo para membro do Conselho Fiscal assinar termo de posse após eleição</div>
+    </div>
+    <div class="card-num">30 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.145</div>
+      <div class="card-rule">Prazo para credores manifestarem consentimento (expresso ou tácito) à alienação do estabelecimento</div>
+    </div>
+    <div class="card-num">30 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.075 § 2º</div>
+      <div class="card-rule">Prazo para apresentar cópia da ata ao Registro após a assembleia</div>
+    </div>
+    <div class="card-num">20 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.103, III (Liquidação)</div>
+      <div class="card-rule">Prazo para o liquidante elaborar inventário e balanço geral após sua investidura</div>
+    </div>
+    <div class="card-num">15 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.037 — MP</div>
+      <div class="card-rule">Prazo para o Ministério Público agir após receber comunicação da perda de autorização</div>
+      <div class="card-tip">Administradores têm 30 dias primeiro. Se omitirem, o MP tem 15 dias após a comunicação.</div>
+    </div>
+    <div class="card-num">15 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.062 § 2º</div>
+      <div class="card-rule">Prazo para o administrador requerer averbação de nomeação no registro após investidura</div>
+    </div>
+    <div class="card-num">10 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.063 § 2º</div>
+      <div class="card-rule">Prazo para averbar a cessação do cargo de administrador</div>
+    </div>
+    <div class="card-num">10 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.073, I</div>
+      <div class="card-rule">Prazo para administradores convocarem assembleia após pedido dos sócios; se omitirem, o sócio pode convocar</div>
+    </div>
+    <div class="card-num">8 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.152 § 3º — 1ª convocação</div>
+      <div class="card-rule">Intervalo mínimo entre a 1ª publicação do anúncio de convocação e a data da assembleia</div>
+    </div>
+    <div class="card-num">8 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.152 § 3º — convocações posteriores</div>
+      <div class="card-rule">Intervalo mínimo para a 2ª convocação e seguintes</div>
+    </div>
+    <div class="card-num">5 dias</div>
+  </div>
+
+  <div class="group-label">Prazos médios — meses</div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.029</div>
+      <div class="card-rule">Antecedência mínima para notificação na retirada de sócio em sociedade de prazo indeterminado</div>
+    </div>
+    <div class="card-num orange">60 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.073, I — retardo de convocação</div>
+      <div class="card-rule">Retardo pelos administradores que autoriza convocação por sócio ou titulares de +1/5 do capital</div>
+    </div>
+    <div class="card-num orange">mais de 60 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.031 § 2º</div>
+      <div class="card-rule">Prazo para pagamento da quota liquidada ao sócio que se retirou, foi excluído ou faleceu</div>
+      <div class="card-tip">🔥 Muito cobrado! Lembre: 90 dias a partir da liquidação.</div>
+    </div>
+    <div class="card-num orange">90 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.026 § único</div>
+      <div class="card-rule">Prazo para depósito em juízo do valor da quota liquidada do devedor (credor particular de sócio)</div>
+    </div>
+    <div class="card-num orange">90 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.084 § 1º — Redução de Capital</div>
+      <div class="card-rule">Prazo para credor quirografário opor-se à redução de capital (a partir da publicação da ata)</div>
+    </div>
+    <div class="card-num orange">90 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.122</div>
+      <div class="card-rule">Prazo para credor anterior prejudicado anular atos de incorporação, fusão ou cisão</div>
+    </div>
+    <div class="card-num orange">90 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.148</div>
+      <div class="card-rule">Prazo para terceiros rescindirem contratos por justa causa após publicação da transferência do estabelecimento</div>
+    </div>
+    <div class="card-num orange">90 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.043 § único, II (Nome Coletivo)</div>
+      <div class="card-rule">Prazo para credor particular opor-se à prorrogação contratual para liquidar a quota do sócio devedor</div>
+    </div>
+    <div class="card-num orange">90 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.051, II — Comandita Simples</div>
+      <div class="card-rule">Dissolução de pleno direito quando faltar uma das categorias de sócio por mais de</div>
+    </div>
+    <div class="card-num orange">180 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.101 § único — Soc. Coligadas</div>
+      <div class="card-rule">Prazo para alienar ações/quotas em excesso ao limite (após aprovação do balanço)</div>
+    </div>
+    <div class="card-num orange">180 dias</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.078</div>
+      <div class="card-rule">Assembleia anual deve ocorrer nos primeiros meses após o término do exercício social</div>
+    </div>
+    <div class="card-num orange">4 meses</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.103, VI</div>
+      <div class="card-rule">Frequência mínima de convocação de assembleia pelo liquidante durante a liquidação</div>
+    </div>
+    <div class="card-num orange">6 meses</div>
+  </div>
+
+  <div class="group-label">Prazos longos — anos</div>
+
+  <div class="card highlight">
+    <div class="card-body">
+      <div class="card-art">Art. 1.146 — Sucessão de Estabelecimento</div>
+      <div class="card-rule">Responsabilidade solidária do alienante com o adquirente do estabelecimento</div>
+      <div class="card-tip">Créditos <strong>vencidos</strong>: 1 ano da publicação. Créditos <strong>vincendos</strong>: 1 ano do vencimento.</div>
+    </div>
+    <div class="card-num red">1 ano</div>
+  </div>
+
+  <div class="card highlight">
+    <div class="card-body">
+      <div class="card-art">Art. 1.003 § único — Cessão de Quota</div>
+      <div class="card-rule">Responsabilidade solidária do cedente de quota com o cessionário após averbação</div>
+      <div class="card-tip">🔥 Muito cobrado! O cedente permanece solidariamente responsável por 2 anos.</div>
+    </div>
+    <div class="card-num red">2 anos</div>
+  </div>
+
+  <div class="card highlight">
+    <div class="card-body">
+      <div class="card-art">Art. 1.032 — Saída do Sócio</div>
+      <div class="card-rule">Responsabilidade do sócio que se retirou, foi excluído ou faleceu pelas obrigações anteriores</div>
+      <div class="card-tip">🔥 Muito cobrado! 2 anos a partir da averbação da resolução.</div>
+    </div>
+    <div class="card-num red">2 anos</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.078 § 4º</div>
+      <div class="card-rule">Prazo para anular aprovação de balanço (salvo erro, dolo ou simulação)</div>
+    </div>
+    <div class="card-num red">2 anos</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.091 § 3º — Comandita por Ações</div>
+      <div class="card-rule">Responsabilidade do diretor destituído ou exonerado pelas obrigações contraídas sob sua gestão</div>
+    </div>
+    <div class="card-num red">2 anos</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.055 § 1º — Estimação de Bens</div>
+      <div class="card-rule">Responsabilidade solidária de todos os sócios pela exata estimação de bens conferidos ao capital</div>
+    </div>
+    <div class="card-num red">5 anos</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.147 — Não Concorrência</div>
+      <div class="card-rule">Prazo em que o alienante do estabelecimento não pode concorrer com o adquirente</div>
+      <div class="card-tip">No arrendamento ou usufruto, a proibição persiste durante todo o prazo do contrato.</div>
+    </div>
+    <div class="card-num red">5 anos</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.124 — Soc. dependente de autorização</div>
+      <div class="card-rule">Prazo para entrar em funcionamento após autorização do Poder Executivo, sob pena de caducidade</div>
+    </div>
+    <div class="card-num red">12 meses</div>
+  </div>
+
+</div><div id="tab-quoruns" class="section">
+
+  <div class="group-label">Sociedade Limitada — Designação e destituição</div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.061 — capital NÃO integralizado</div>
+      <div class="card-rule">Designação de administrador não sócio quando o capital ainda não foi integralizado</div>
+      <div class="card-tip">🔥 Clássico! Antes de integralizar exige quórum mais rigoroso (2/3). Depois = maioria simples do capital.</div>
+    </div>
+    <div class="card-num blue">2/3</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.061 — capital JÁ integralizado</div>
+      <div class="card-rule">Designação de administrador não sócio após integralização total do capital</div>
+    </div>
+    <div class="card-num blue">+ da metade</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.063 § 1º</div>
+      <div class="card-rule">Destituição de sócio nomeado administrador no próprio contrato social</div>
+    </div>
+    <div class="card-num blue">+ da metade</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.076, II</div>
+      <div class="card-rule">Designar admins (ato sep.), destituir admins, remuneração, modificação do contrato, incorporação, fusão, dissolução, concordata</div>
+      <div class="card-tip">Incisos II, III, IV, V, VI e VIII do art. 1.071.</div>
+    </div>
+    <div class="card-num blue small">+ da metade do capital</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.076, III</div>
+      <div class="card-rule">Demais deliberações (lei ou contrato), se o contrato não exigir maioria mais elevada</div>
+    </div>
+    <div class="card-num blue small">maioria dos presentes</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.085</div>
+      <div class="card-rule">Exclusão extrajudicial de sócio por justa causa (desde que prevista no contrato)</div>
+    </div>
+    <div class="card-num blue small">+ da metade do capital</div>
+  </div>
+
+  <div class="group-label">Sociedade Limitada — Instalação da assembleia</div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.074 — 1ª convocação</div>
+      <div class="card-rule">Quórum mínimo de instalação da assembleia na primeira convocação</div>
+    </div>
+    <div class="card-num blue">3/4 do capital</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.074 — 2ª convocação</div>
+      <div class="card-rule">Quórum mínimo de instalação da assembleia na segunda convocação</div>
+    </div>
+    <div class="card-num blue small">qualquer número</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.072 § 1º</div>
+      <div class="card-rule">Quando a assembleia é obrigatória (em vez de simples reunião) — quando o número de sócios superar</div>
+    </div>
+    <div class="card-num blue">10 sócios</div>
+  </div>
+
+  <div class="group-label">Sociedade Simples</div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.010</div>
+      <div class="card-rule">Deliberações ordinárias dos sócios — contados pelo valor das quotas de cada um</div>
+    </div>
+    <div class="card-num blue small">maioria de votos</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.010 § 1º — maioria absoluta</div>
+      <div class="card-rule">Definição de maioria absoluta: votos correspondentes a mais de metade do capital</div>
+    </div>
+    <div class="card-num blue small">+ da metade do capital</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 999</div>
+      <div class="card-rule">Modificações do contrato sobre matéria indicada no art. 997</div>
+    </div>
+    <div class="card-num blue small">unanimidade</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.033, II e III</div>
+      <div class="card-rule">Dissolução por consenso / por deliberação em prazo indeterminado</div>
+    </div>
+    <div class="card-num blue small">unanimidade / maioria abs.</div>
+  </div>
+
+  <div class="group-label">Outros tipos societários e situações especiais</div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.091 § 2º — Comandita por Ações</div>
+      <div class="card-rule">Quórum para destituição de diretores</div>
+    </div>
+    <div class="card-num blue">2/3 do capital</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.114 — Transformação</div>
+      <div class="card-rule">Transformação de tipo societário exige consentimento de todos os sócios, salvo previsão contratual</div>
+    </div>
+    <div class="card-num blue small">unanimidade</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.127</div>
+      <div class="card-rule">Mudança de nacionalidade de sociedade brasileira</div>
+    </div>
+    <div class="card-num blue small">unanimidade</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.066 § 2º — Conselho Fiscal</div>
+      <div class="card-rule">Sócios minoritários que têm direito de eleger separadamente 1 membro do Conselho Fiscal</div>
+    </div>
+    <div class="card-num blue small">pelo menos 1/5 (20%)</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.057 — Cessão a estranhos</div>
+      <div class="card-rule">Quórum de bloqueio para opor-se à cessão de quota a pessoa estranha à sociedade</div>
+    </div>
+    <div class="card-num blue small">mais de 1/4 (25%)</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.073, I — convocação por sócios</div>
+      <div class="card-rule">Fração mínima do capital social para requerer convocação de assembleia (não atendida em 8 dias)</div>
+    </div>
+    <div class="card-num blue small">mais de 1/5 (20%)</div>
+  </div>
+
+</div><div id="tab-numeros" class="section">
+
+  <div class="group-label">Composição de órgãos</div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.066</div>
+      <div class="card-rule">Número mínimo de membros do Conselho Fiscal (mais respectivos suplentes)</div>
+    </div>
+    <div class="card-num">3 membros</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.072 § 1º</div>
+      <div class="card-rule">Número de sócios acima do qual a assembleia é obrigatória (em vez de reunião)</div>
+    </div>
+    <div class="card-num">mais de 10</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.052 § 1º (desde 2019)</div>
+      <div class="card-rule">Número mínimo de sócios para constituir Sociedade Limitada — pode ser unipessoal</div>
+      <div class="card-tip">Novidade importante: desde a Lei 13.874/2019, a Ltda. pode ser constituída por 1 único sócio.</div>
+    </div>
+    <div class="card-num">1 sócio</div>
+  </div>
+
+  <div class="group-label">Percentuais e frações</div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.066 § 2º</div>
+      <div class="card-rule">Percentual mínimo do capital para sócios minoritários elegerem separadamente 1 membro do Conselho Fiscal</div>
+    </div>
+    <div class="card-num">1/5 = 20%</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.073, I</div>
+      <div class="card-rule">Fração mínima do capital para requerer convocação de assembleia</div>
+    </div>
+    <div class="card-num">1/5 = 20%</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.057</div>
+      <div class="card-rule">Fração que pode bloquear cessão de quota a pessoa estranha à sociedade</div>
+    </div>
+    <div class="card-num">1/4 = 25%</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.074</div>
+      <div class="card-rule">Quórum de instalação da assembleia na 1ª convocação</div>
+    </div>
+    <div class="card-num">3/4 = 75%</div>
+  </div>
+
+  <div class="group-label">Gradação de participação — Sociedades Coligadas</div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.100</div>
+      <div class="card-rule">Simples participação: outra sociedade possui menos de 10% do capital com direito de voto</div>
+    </div>
+    <div class="card-num">menos de 10%</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.099</div>
+      <div class="card-rule">Sociedade coligada/filiada: participação de 10% ou mais sem controlá-la</div>
+    </div>
+    <div class="card-num">10% ou mais</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.098</div>
+      <div class="card-rule">Sociedade controlada: posse da maioria dos votos e poder de eleger a maioria dos administradores</div>
+    </div>
+    <div class="card-num small">maioria dos votos</div>
+  </div>
+
+  <div class="group-label">Limites financeiros e contábeis</div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.187 § único, I</div>
+      <div class="card-rule">Limite máximo para lançar despesas de instalação da sociedade no ativo (com amortização anual)</div>
+    </div>
+    <div class="card-num">10% do capital</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.187 § único, II</div>
+      <div class="card-rule">Taxa máxima anual dos juros pagos a acionistas no período pré-operacional (S.A.)</div>
+    </div>
+    <div class="card-num">12% a.a.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.184 § 1º (Escrituração)</div>
+      <div class="card-rule">Limite máximo do período para lançamentos resumidos no livro Diário (escrituração por totais)</div>
+    </div>
+    <div class="card-num">30 dias</div>
+  </div>
+
+  <div class="group-label">Publicações e convocações</div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.152 § 3º</div>
+      <div class="card-rule">Número mínimo de publicações do anúncio de convocação de assembleia</div>
+    </div>
+    <div class="card-num">3 vezes</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-art">Art. 1.103, VI (Liquidação)</div>
+      <div class="card-rule">Frequência mínima de convocação de assembleia pelo liquidante para apresentar relatório</div>
+    </div>
+    <div class="card-num">a cada 6 meses</div>
+  </div>
+
+</div><div id="tab-comparar" class="section">
+
+  <div class="group-label">Prazos de responsabilidade pós-evento</div>
+
+  <div class="compare-section">
+    <div class="compare-title">5 anos · 2 anos · 1 ano — não confunda</div>
+    <div class="compare-grid cols-3">
+      <div class="compare-item red">
+        <div class="ci-num r">5 anos</div>
+        <div class="ci-text">Responsabilidade pela <strong>estimação de bens</strong> conferidos ao capital — art. 1.055 § 1º<br><br>Proibição de <strong>não concorrência</strong> do alienante do estabelecimento — art. 1.147</div>
+      </div>
+      <div class="compare-item orange">
+        <div class="ci-num o">2 anos</div>
+        <div class="ci-text">Sócio que <strong>saiu</strong> responde por obrigações anteriores — art. 1.032<br><br><strong>Cedente</strong> de quota solidário com cessionário — art. 1.003 § único<br><br>Diretor destituído na <strong>Comandita por Ações</strong> — art. 1.091 § 3º<br><br>Prazo para <strong>anular aprovação de balanço</strong> — art. 1.078 § 4º</div>
+      </div>
+      <div class="compare-item accent">
+        <div class="ci-num g">1 ano</div>
+        <div class="ci-text">Responsabilidade solidária do <strong>alienante do estabelecimento</strong> com o adquirente — art. 1.146<br><br>(créditos vencidos: 1 ano da publicação; vincendos: 1 ano do vencimento)</div>
+      </div>
+    </div>
+    <div class="compare-note">Macete: quanto mais grave o vínculo, maior o prazo. Alienar o estabelecimento (1 ano) &lt; sair da sociedade ou ceder quota (2 anos) &lt; conferir bens ou impedir concorrência (5 anos).</div>
+  </div>
+
+  <div class="group-label">Quórum para administrador não sócio (Art. 1.061)</div>
+
+  <div class="compare-section">
+    <div class="compare-title">O que muda com a integralização do capital</div>
+    <div class="compare-grid cols-2">
+      <div class="compare-item orange">
+        <div class="ci-num o">2/3</div>
+        <div class="ci-text">Capital <strong>NÃO</strong> integralizado → exige quórum qualificado de dois terços</div>
+      </div>
+      <div class="compare-item accent">
+        <div class="ci-num g">+ da metade</div>
+        <div class="ci-text">Capital <strong>JÁ</strong> integralizado → basta maioria simples do capital social</div>
+      </div>
+    </div>
+    <div class="compare-note">Lógica: enquanto o capital não está integralizado, os sócios assumem maior risco → mais difícil trazer alguém de fora para administrar. Após a integralização, o risco diminui, o quórum também.</div>
+  </div>
+
+  <div class="group-label">Prazos de 30 dias vs 90 dias</div>
+
+  <div class="compare-section">
+    <div class="compare-title">Cuidado: prazo de 30 dias é para agir; 90 dias é para receber/opor-se</div>
+    <div class="compare-grid cols-2">
+      <div class="compare-item accent">
+        <div class="ci-num g">30 dias</div>
+        <div class="ci-text">Requerer inscrição do contrato social (art. 998)<br>Sócio remisso integralizar quota (art. 1.004)<br>Preferência no aumento de capital (art. 1.081 § 1º)<br>Retirada após modificação/fusão/incorporação (art. 1.077)<br>Termo de posse do administrador (art. 1.062 § 1º)</div>
+      </div>
+      <div class="compare-item blue">
+        <div class="ci-num b">90 dias</div>
+        <div class="ci-text">Pagamento da quota liquidada (art. 1.031 § 2º)<br>Depósito em juízo do valor da quota (art. 1.026 § único)<br>Credor opor-se à redução de capital (art. 1.084 § 1º)<br>Credor anular incorporação/fusão/cisão (art. 1.122)<br>Terceiros rescindirem contratos (art. 1.148)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-label">Gradação de participação societária</div>
+
+  <div class="compare-section">
+    <div class="compare-title">Arts. 1.098, 1.099 e 1.100 — os três graus</div>
+    <div class="compare-grid cols-3">
+      <div class="compare-item accent">
+        <div class="ci-num g" style="font-size:1.15rem">menos de 10%</div>
+        <div class="ci-text"><strong>Simples participação</strong><br>art. 1.100</div>
+      </div>
+      <div class="compare-item orange">
+        <div class="ci-num o" style="font-size:1.15rem">10% ou mais</div>
+        <div class="ci-text"><strong>Coligada / filiada</strong><br>art. 1.099<br>sem controlar</div>
+      </div>
+      <div class="compare-item red">
+        <div class="ci-num r" style="font-size:1.15rem">maioria dos votos</div>
+        <div class="ci-text"><strong>Controlada</strong><br>art. 1.098<br>+ poder de eleger maioria dos admins</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-label">Convocação de assembleia — intervalos de publicação</div>
+
+  <div class="compare-section">
+    <div class="compare-title">Art. 1.152 § 3º — publicação mínima: 3 vezes</div>
+    <div class="compare-grid cols-2">
+      <div class="compare-item accent">
+        <div class="ci-num g">8 dias</div>
+        <div class="ci-text"><strong>1ª convocação</strong> — intervalo mínimo entre a 1ª publicação e a data da assembleia</div>
+      </div>
+      <div class="compare-item blue">
+        <div class="ci-num b">5 dias</div>
+        <div class="ci-text"><strong>Convocações posteriores</strong> — intervalo mínimo para a 2ª convocação e seguintes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-label">Frações de capital que aparecem em prova</div>
+
+  <div class="compare-section">
+    <div class="compare-title">Quóruns e percentuais — da menor para a maior fração</div>
+    <div class="compare-grid cols-2">
+      <div class="compare-item accent">
+        <div class="ci-num g">1/5 = 20%</div>
+        <div class="ci-text">Sócios minoritários para eleger membro do Conselho Fiscal (art. 1.066 § 2º)<br>Titulares para requerer convocação de assembleia (art. 1.073, I)</div>
+      </div>
+      <div class="compare-item blue">
+        <div class="ci-num b">1/4 = 25%</div>
+        <div class="ci-text">Quórum de <strong>bloqueio</strong>: mais de 1/4 do capital pode opor-se à cessão de quota a estranho (art. 1.057)</div>
+      </div>
+      <div class="compare-item orange">
+        <div class="ci-num o">+ da metade = 50%+</div>
+        <div class="ci-text">Principal quórum deliberativo da Ltda. (art. 1.076, II): designar/destituir admins, modificar contrato, incorporar, fundir, dissolver</div>
+      </div>
+      <div class="compare-item red">
+        <div class="ci-num r">3/4 = 75%</div>
+        <div class="ci-text">Quórum de <strong>instalação</strong> da assembleia na 1ª convocação (art. 1.074). Na 2ª convocação: qualquer número.</div>
+      </div>
+    </div>
+    <div class="compare-note">Macete crescente: 20% (minoria Conselho) → 25%+ (bloquear cessão) → 50%+ (deliberar) → 67% (admin não sócio sem capital int.) → 75% (instalar assembleia 1ª conv.)</div>
+  </div>
+
+</div><div id="tab-busca" class="section">
+  <p style="font-size:1.05rem;color:var(--muted);margin-bottom:1.5rem">Use a barra de pesquisa no topo da página para buscar em todos os itens simultaneamente.</p>
+  <div id="search-results-tab"></div>
+</div>
+
+</main>
+
+<script>
+// --- Lógica de Tema ---
+const toggleBtn = document.getElementById('theme-toggle');
+const html = document.documentElement;
+
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+  html.setAttribute('data-theme', savedTheme);
+} else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  html.setAttribute('data-theme', 'dark');
+}
+
+toggleBtn.addEventListener('click', () => {
+  const currentTheme = html.getAttribute('data-theme');
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', newTheme);
+  localStorage.setItem('theme', newTheme);
+});
+
+// --- Lógica de Dados ---
+const allData = [
+  {num:"30 dias", art:"Art. 998", rule:"Prazo para requerer inscrição do contrato social após constituição", tip:""},
+  {num:"30 dias", art:"Art. 1.004", rule:"Prazo para sócio remisso integralizar quota após notificação", tip:"Se não pagar em 30 dias, a maioria pode excluí-lo ou reduzir sua quota."},
+  {num:"30 dias", art:"Art. 1.029 § único", rule:"Prazo para demais sócios optarem pela dissolução após notificação de retirada de sócio", tip:""},
+  {num:"30 dias", art:"Art. 1.077", rule:"Prazo para sócio dissidente se retirar após modificação, fusão ou incorporação", tip:""},
+  {num:"30 dias", art:"Art. 1.081 § 1º", rule:"Prazo de preferência dos sócios para participar do aumento de capital após deliberação", tip:""},
+  {num:"30 dias", art:"Art. 1.062 § 1º", rule:"Prazo para o administrador designado em ato separado assinar o termo de posse", tip:"Se não assinar em 30 dias, a designação torna-se sem efeito."},
+  {num:"30 dias", art:"Art. 1.067 § único", rule:"Prazo para membro do Conselho Fiscal assinar termo de posse após eleição", tip:""},
+  {num:"30 dias", art:"Art. 1.145", rule:"Prazo para credores manifestarem consentimento à alienação do estabelecimento", tip:""},
+  {num:"30 dias", art:"Art. 1.109 § único", rule:"Prazo para dissidente propor ação após publicação da ata de encerramento da liquidação", tip:""},
+  {num:"30 dias", art:"Art. 1.131", rule:"Prazo para publicar atos constitutivos no órgão oficial após decreto de autorização", tip:""},
+  {num:"30 dias", art:"Art. 1.151 § 1º", rule:"Prazo para apresentar documentos ao registro após lavratura dos atos", tip:""},
+  {num:"20 dias", art:"Art. 1.075 § 2º", rule:"Prazo para apresentar cópia da ata ao Registro após a assembleia", tip:""},
+  {num:"15 dias", art:"Art. 1.103, III", rule:"Prazo para o liquidante elaborar inventário e balanço geral após investidura", tip:""},
+  {num:"15 dias", art:"Art. 1.037 — MP", rule:"Prazo para o Ministério Público agir após receber comunicação da perda de autorização", tip:""},
+  {num:"10 dias", art:"Art. 1.062 § 2º", rule:"Prazo para administrador requerer averbação de nomeação no registro após investidura", tip:""},
+  {num:"10 dias", art:"Art. 1.063 § 2º", rule:"Prazo para averbar a cessação do cargo de administrador", tip:""},
+  {num:"8 dias", art:"Art. 1.073, I", rule:"Prazo para administradores convocarem assembleia após pedido dos sócios", tip:""},
+  {num:"8 dias", art:"Art. 1.152 § 3º", rule:"Intervalo mínimo entre 1ª publicação de convocação e a data da assembleia (1ª conv.)", tip:""},
+  {num:"5 dias", art:"Art. 1.152 § 3º", rule:"Intervalo mínimo para a 2ª convocação e posteriores", tip:""},
+  {num:"60 dias", art:"Art. 1.029", rule:"Antecedência mínima para notificação de retirada de sócio em sociedade de prazo indeterminado", tip:""},
+  {num:"90 dias", art:"Art. 1.031 § 2º", rule:"Prazo para pagamento da quota liquidada ao sócio que se retirou, foi excluído ou faleceu", tip:"🔥 Muito cobrado! 90 dias a partir da liquidação."},
+  {num:"90 dias", art:"Art. 1.026 § único", rule:"Prazo para depósito em juízo do valor da quota liquidada (credor particular de sócio)", tip:""},
+  {num:"90 dias", art:"Art. 1.084 § 1º", rule:"Prazo para credor quirografário opor-se à redução de capital", tip:""},
+  {num:"90 dias", art:"Art. 1.122", rule:"Prazo para credor prejudicado anular incorporação, fusão ou cisão", tip:""},
+  {num:"90 dias", art:"Art. 1.148", rule:"Prazo para terceiros rescindirem contratos após transferência do estabelecimento", tip:""},
+  {num:"90 dias", art:"Art. 1.043 § único, II", rule:"Prazo para credor particular opor-se à prorrogação contratual na Soc. em Nome Coletivo", tip:""},
+  {num:"180 dias", art:"Art. 1.051, II", rule:"Dissolução de pleno direito na Comandita Simples quando faltar uma das categorias de sócios", tip:""},
+  {num:"180 dias", art:"Art. 1.101 § único", rule:"Prazo para alienar ações/quotas em excesso ao limite (sociedades coligadas)", tip:""},
+  {num:"4 meses", art:"Art. 1.078", rule:"Prazo para realização da assembleia anual após término do exercício social", tip:""},
+  {num:"6 meses", art:"Art. 1.103, VI", rule:"Frequência mínima de convocação de assembleia pelo liquidante", tip:""},
+  {num:"1 ano", art:"Art. 1.146", rule:"Responsabilidade solidária do alienante do estabelecimento com o adquirente", tip:"Créditos vencidos: 1 ano da publicação. Vincendos: 1 ano do vencimento."},
+  {num:"2 anos", art:"Art. 1.003 § único", rule:"Responsabilidade solidária do cedente de quota com o cessionário após averbação", tip:"🔥 Muito cobrado!"},
+  {num:"2 anos", art:"Art. 1.032", rule:"Responsabilidade do sócio que saiu pelas obrigações anteriores (retirada, exclusão ou morte)", tip:"🔥 Muito cobrado! 2 anos a partir da averbação da resolução."},
+  {num:"2 anos", art:"Art. 1.078 § 4º", rule:"Prazo para anular aprovação do balanço (salvo erro, dolo ou simulação)", tip:""},
+  {num:"2 anos", art:"Art. 1.091 § 3º", rule:"Responsabilidade do diretor destituído na Comandita por Ações", tip:""},
+  {num:"5 anos", art:"Art. 1.055 § 1º", rule:"Responsabilidade solidária dos sócios pela estimação dos bens conferidos ao capital", tip:""},
+  {num:"5 anos", art:"Art. 1.147", rule:"Prazo de não concorrência do alienante do estabelecimento com o adquirente", tip:"No arrendamento ou usufruto, persiste durante todo o prazo do contrato."},
+  {num:"12 meses", art:"Art. 1.124", rule:"Prazo para entrar em funcionamento após autorização do Poder Executivo", tip:"Sob pena de caducidade da autorização."},
+  {num:"2/3", art:"Art. 1.061", rule:"Quórum para designar administrador não sócio — capital não integralizado", tip:"🔥 Muito cobrado!"},
+  {num:"+ da metade", art:"Art. 1.061", rule:"Quórum para designar administrador não sócio — capital já integralizado", tip:""},
+  {num:"3/4 do capital", art:"Art. 1.074", rule:"Quórum de instalação da assembleia na 1ª convocação", tip:""},
+  {num:"qualquer número", art:"Art. 1.074", rule:"Quórum de instalação da assembleia na 2ª convocação", tip:""},
+  {num:"mais de 10 sócios", art:"Art. 1.072 § 1º", rule:"Quando a assembleia é obrigatória em vez de reunião", tip:""},
+  {num:"3 membros", art:"Art. 1.066", rule:"Número mínimo de membros do Conselho Fiscal", tip:""},
+  {num:"1/5 = 20%", art:"Art. 1.066 § 2º", rule:"Percentual mínimo para sócios minoritários elegerem membro do Conselho Fiscal", tip:""},
+  {num:"mais de 1/4 = 25%", art:"Art. 1.057", rule:"Quórum para bloquear cessão de quota a pessoa estranha à sociedade", tip:""},
+  {num:"10% ou mais", art:"Art. 1.099", rule:"Percentual que caracteriza sociedade coligada ou filiada", tip:""},
+  {num:"menos de 10%", art:"Art. 1.100", rule:"Percentual abaixo do qual a participação é de simples participação", tip:""},
+  {num:"10% do capital", art:"Art. 1.187 § único, I", rule:"Limite máximo para despesas de instalação no ativo da sociedade", tip:""},
+  {num:"12% ao ano", art:"Art. 1.187 § único, II", rule:"Taxa máxima de juros pagos a acionistas no período pré-operacional (S.A.)", tip:""},
+  {num:"2/3 do capital", art:"Art. 1.091 § 2º", rule:"Quórum para destituição de diretores na Comandita por Ações", tip:""},
+  {num:"unanimidade", art:"Art. 999", rule:"Modificações do contrato social sobre matéria do art. 997 (Soc. Simples)", tip:""},
+  {num:"unanimidade", art:"Art. 1.114", rule:"Transformação de tipo societário (salvo previsão contratual)", tip:""},
+  {num:"unanimidade", art:"Art. 1.127", rule:"Mudança de nacionalidade de sociedade brasileira", tip:""},
+  {num:"3 vezes", art:"Art. 1.152 § 3º", rule:"Número mínimo de publicações do anúncio de convocação de assembleia", tip:""},
+  {num:"1 sócio", art:"Art. 1.052 § 1º", rule:"Número mínimo de sócios na Sociedade Limitada (pode ser unipessoal)", tip:"Desde a Lei 13.874/2019."},
+];
+
+function hl(text, q) {
+  if (!q) return text;
+  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+let searchTimeout;
+function buscar(q) {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => _buscar(q), 120);
+}
+
+function _buscar(q) {
+  const count = document.getElementById('search-count');
+  const resultsTab = document.getElementById('search-results-tab');
+  
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('highlight'));
+
+  if (!q || q.trim().length < 2) {
+    count.textContent = '';
+    resultsTab.innerHTML = '';
+    return;
+  }
+
+  const lq = q.toLowerCase();
+  const matches = allData.filter(d =>
+    d.num.toLowerCase().includes(lq) ||
+    d.art.toLowerCase().includes(lq) ||
+    d.rule.toLowerCase().includes(lq) ||
+    d.tip.toLowerCase().includes(lq)
+  );
+
+  count.textContent = matches.length + ' resultado' + (matches.length !== 1 ? 's' : '');
+
+  if (matches.length === 0) {
+    resultsTab.innerHTML = '<div class="no-results">Nenhum resultado encontrado para a busca.</div>';
+    return;
+  }
+
+  resultsTab.innerHTML = matches.map(d => `
+    <div class="card">
+      <div class="card-body">
+        <div class="card-art">${hl(d.art, q)}</div>
+        <div class="card-rule">${hl(d.rule, q)}</div>
+        ${d.tip ? '<div class="card-tip">' + hl(d.tip, q) + '</div>' : ''}
+      </div>
+      <div class="card-num">${hl(d.num, q)}</div>
+    </div>
+  `).join('');
+}
+
+function showTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'busca') {
+    const q = document.getElementById('search').value;
+    if (q.length >= 2) _buscar(q);
+  }
+}
+
+document.getElementById('search').addEventListener('input', function() {
+  const activeTab = document.querySelector('.section.active');
+  if (activeTab && activeTab.id === 'tab-busca') {
+    _buscar(this.value);
+  }
+});
+</script>
+</body>
+</html>
